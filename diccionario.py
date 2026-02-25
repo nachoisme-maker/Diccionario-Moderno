@@ -1,17 +1,33 @@
-meme_dict = {
-    "CRINGE": "Algo excepcionalmente raro o embarazoso",
-    "LOL": "Una respuesta común a algo gracioso",
-    "ROFL": "Una respuesta a una broma", 
-    "SHEESH": "Ligera desaprobación"
-    }
+import discord
+from discord.ext import commands
 
+# Prefijo del bot
+intents = discord.Intents.default()
+intents.message_content = True
 
-word = input("Escribe una palabra que no entiendas (¡con mayúsculas!): ")
+# Prefijo de los comandos
+bot = commands.Bot(command_prefix='!', intents=intents)
 
-if word in meme_dict.keys():
-    # ¿Qué debemos hacer si se encuentra la palabra?
-    print(meme_dict[word])
-else:
-    # ¿Qué hacer si no se encuentra la palabra?
-    print("Esa palabra no existe en el diccionario, prueba otra vez")
+# Comandos del bot
+@bot.command(name = 'saludar')
+async def saludar(ctx):
+    await ctx.send('Hola, mon ami')
+
+@bot.command(name = 'despedir')
+async def saludar(ctx):
+    await ctx.send('Adios, mon ami')
     
+@bot.command(name = 'discord')
+async def saludar(ctx):
+    await ctx.send('Estas leyendo esto en Discord')
+
+@bot.command()
+async def repeat(ctx, times: int, content='repeating...'):
+    """Repeats a message multiple times."""
+    for i in range(times):
+        await ctx.send(content)
+
+
+    
+
+bot.run("")
